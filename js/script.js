@@ -196,6 +196,7 @@ const PROJECTS = [
   }
 
   function updateThemeAria() {
+    if (!themeToggle) return;
     const isDark = html.getAttribute("data-theme") === "dark";
     themeToggle.setAttribute(
       "aria-label",
@@ -251,6 +252,7 @@ const PROJECTS = [
   }
 
   menuToggle?.addEventListener("click", () => {
+    if (!mobileMenu) return;
     setMobileMenu(!mobileMenu.classList.contains("is-open"));
   });
 
@@ -289,7 +291,7 @@ const PROJECTS = [
       filterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
+        b.setAttribute("aria-pressed", String(active));
       });
 
       projectCards.forEach((card) => {
@@ -314,41 +316,79 @@ const PROJECTS = [
 
   function renderProject(index) {
     const p = PROJECTS[index];
-    if (!p) return;
+    if (!p || !drawer) return;
     activeProjectIndex = index;
 
-    document.getElementById("drawerIndex").textContent = `CASE STUDY — ${p.index}`;
+    const indexEl = document.getElementById("drawerIndex");
     const catEl = document.getElementById("drawerCategory");
-    catEl.textContent = p.category;
-    catEl.className = "tag " + (p.category === "Full-Stack" ? "tag-accent" : p.category === "Frontend" ? "tag-teal" : "");
-    document.getElementById("drawerYear").textContent = p.year;
-    document.getElementById("drawerRole").textContent = p.role;
-    document.getElementById("drawerTitle").textContent = p.title;
-    document.getElementById("drawerSummary").textContent = p.summary;
-    document.getElementById("drawerChallenge").textContent = p.challenge;
-    document.getElementById("drawerSolution").textContent = p.solution;
-
+    const yearEl = document.getElementById("drawerYear");
+    const roleEl = document.getElementById("drawerRole");
+    const titleEl = document.getElementById("drawerTitle");
+    const summaryEl = document.getElementById("drawerSummary");
+    const challengeEl = document.getElementById("drawerChallenge");
+    const solutionEl = document.getElementById("drawerSolution");
     const metricsEl = document.getElementById("drawerMetrics");
-    metricsEl.innerHTML = p.metrics
-      .map(
-        (m) =>
-          `<div class="drawer-metric-box"><strong>${m.value}</strong><span>${m.label}</span></div>`
-      )
-      .join("");
-
     const highlightsEl = document.getElementById("drawerHighlights");
-    highlightsEl.innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join("");
-
     const stackEl = document.getElementById("drawerStack");
-    stackEl.innerHTML = p.stack.map((s) => `<li>${s}</li>`).join("");
+    const liveEl = document.getElementById("drawerLive");
+    const repoEl = document.getElementById("drawerRepo");
 
-    document.getElementById("drawerLive").href = p.liveUrl;
-    document.getElementById("drawerRepo").href = p.repoUrl;
+    if (indexEl) indexEl.textContent = `CASE STUDY — ${p.index}`;
+    if (catEl) {
+      catEl.textContent = p.category;
+      catEl.className = "tag " + (p.category === "Full-Stack" ? "tag-accent" : p.category === "Frontend" ? "tag-teal" : "");
+    }
+    if (yearEl) yearEl.textContent = p.year;
+    if (roleEl) roleEl.textContent = p.role;
+    if (titleEl) titleEl.textContent = p.title;
+    if (summaryEl) summaryEl.textContent = p.summary;
+    if (challengeEl) challengeEl.textContent = p.challenge;
+    if (solutionEl) solutionEl.textContent = p.solution;
 
-    drawer.querySelector(".drawer-content").scrollTop = 0;
+    if (metricsEl) {
+      metricsEl.replaceChildren(
+        ...p.metrics.map((m) => {
+          const box = document.createElement("div");
+          box.className = "drawer-metric-box";
+          const strong = document.createElement("strong");
+          strong.textContent = m.value;
+          const label = document.createElement("span");
+          label.textContent = m.label;
+          box.append(strong, label);
+          return box;
+        })
+      );
+    }
+
+    if (highlightsEl) {
+      highlightsEl.replaceChildren(
+        ...p.highlights.map((h) => {
+          const li = document.createElement("li");
+          li.textContent = h;
+          return li;
+        })
+      );
+    }
+
+    if (stackEl) {
+      stackEl.replaceChildren(
+        ...p.stack.map((s) => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          return li;
+        })
+      );
+    }
+
+    if (liveEl) liveEl.href = p.liveUrl;
+    if (repoEl) repoEl.href = p.repoUrl;
+
+    const drawerContent = drawer.querySelector(".drawer-content");
+    if (drawerContent) drawerContent.scrollTop = 0;
   }
 
   function openDrawer(projectId) {
+    if (!backdrop || !drawer) return;
     const idx = PROJECTS.findIndex((p) => p.id === projectId);
     if (idx === -1) return;
     lastFocusedEl = document.activeElement;
@@ -360,10 +400,13 @@ const PROJECTS = [
   }
 
   function closeDrawer() {
+    if (!backdrop) return;
     backdrop.classList.remove("is-open");
     backdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    lastFocusedEl?.focus();
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
   }
 
   projectCards.forEach((card) => {
@@ -392,10 +435,13 @@ const PROJECTS = [
   });
 
   document.addEventListener("keydown", (e) => {
+    const drawerOpen = Boolean(backdrop?.classList.contains("is-open"));
+    const menuOpen = Boolean(mobileMenu?.classList.contains("is-open"));
+
     if (e.key === "Escape") {
-      if (backdrop.classList.contains("is-open")) closeDrawer();
-      if (mobileMenu.classList.contains("is-open")) setMobileMenu(false);
-    } else if (backdrop.classList.contains("is-open")) {
+      if (drawerOpen) closeDrawer();
+      if (menuOpen) setMobileMenu(false);
+    } else if (drawerOpen) {
       if (e.key === "ArrowLeft") {
         renderProject((activeProjectIndex - 1 + PROJECTS.length) % PROJECTS.length);
       } else if (e.key === "ArrowRight") {
@@ -447,6 +493,10 @@ const PROJECTS = [
     const nameErr = document.getElementById("nameError");
     const emailErr = document.getElementById("emailError");
     const msgErr = document.getElementById("messageError");
+
+    if (!nameInput || !emailInput || !msgInput || !nameErr || !emailErr || !msgErr || !formStatus) {
+      return;
+    }
 
     nameErr.textContent = "";
     emailErr.textContent = "";
