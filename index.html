@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio of Gagana — Software & Web Developer crafting fast, expressive digital products." />
+  <title>Gagana — Software &amp; Web Developer</title>
+
+  <!-- Inline SVG Favicon matching the editorial palette -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312110F'/%3E%3Ctext x='14' y='46' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23F5EFE6'%3EG%3C/text%3E%3Ccircle cx='49' cy='43' r='5' fill='%23E54815'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Font Pairing: Fraunces (Display Serif) + Plus Jakarta Sans (Body/UI) + JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!--
+    =========================================================================
+    QUICK EDIT GUIDE — GAGANA'S PORTFOLIO
+    - Replace visible text directly inside this file (name, bio, experience,
+      email, social URLs, and résumé link).
+    - Replace project case-study details inside js/script.js (PROJECTS array).
+    - Replace portrait image at assets/gagana-portrait.jpg if needed.
+    =========================================================================
+  -->
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top reading progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Masthead / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Gagana — Home">
+        <span class="brand-name">Gagana</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#work" class="nav-link" data-section="work"><span class="nav-idx">01</span>Work</a>
+        <a href="#about" class="nav-link" data-section="about"><span class="nav-idx">02</span>About</a>
+        <a href="#stack" class="nav-link" data-section="stack"><span class="nav-idx">03</span>Stack</a>
+        <a href="#experience" class="nav-link" data-section="experience"><span class="nav-idx">04</span>Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact"><span class="nav-idx">05</span>Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"
+          title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="header-cta">Say Hello <span aria-hidden="true">↗</span></a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-screen Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#work" class="mobile-link"><span>01</span> Work</a>
+      <a href="#about" class="mobile-link"><span>02</span> About</a>
+      <a href="#stack" class="mobile-link"><span>03</span> Stack</a>
+      <a href="#experience" class="mobile-link"><span>04</span> Experience</a>
+      <a href="#contact" class="mobile-link"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <p class="mono-label">OPEN TO SOFTWARE ENGINEERING ROLES · 2026</p>
+      <a href="mailto:hello@gagana.dev" class="mobile-email">hello@gagana.dev</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="top">
+      <div class="container hero-meta-bar">
+        <span class="mono-label">ISSUE 01 — SOFTWARE &amp; WEB DEVELOPER</span>
+        <span class="availability-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Available for work
+        </span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hello, I’m <strong>Gagana</strong></p>
+          <h1 class="hero-title">
+            Crafting <em class="italic-accent">sharp</em>,<br />
+            expressive software<br />
+            for the <span class="underline-accent">modern web</span>.
+          </h1>
+          <p class="hero-lead">
+            Full-stack developer focused on building fast, accessible web applications, resilient APIs, and thoughtful
+            interfaces that feel effortless to use.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              View Selected Work
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-text-link">GitHub
+              ↗</a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-text-link">LinkedIn
+              ↗</a>
+            <a href="#contact" class="social-text-link">Email ↗</a>
+            <a href="#" class="social-text-link" id="resumeLink">Résumé ↓</a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <div class="portrait-offset" aria-hidden="true"></div>
+            <img src="assets/gagana-portrait.jpg"
+              alt="Portrait of Gagana smiling warmly at a table against a vibrant orange editorial wall"
+              class="portrait-img" width="960" height="1280" fetchpriority="high" />
+            <span class="portrait-badge mono-label">
+              <span class="badge-dot" aria-hidden="true"></span>
+              BLR, IN · EST. 2023
+            </span>
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="mono-label">FIG. 01 — PORTRAIT</span>
+            <span class="mono-label">DESIGN × ENGINEERING</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="container hero-scroll-row">
+        <a href="#work" class="scroll-cue">
+          <span class="mono-label">SCROLL TO EXPLORE</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+        <div class="hero-quick-stats">
+          <div><span class="stat-mini">06</span> <span class="mono-label">FEATURED WORKS</span></div>
+          <div><span class="stat-mini">99</span> <span class="mono-label">LIGHTHOUSE FOCUS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FULL-STACK ENGINEERING</span><span class="marquee-star">✦</span>
+        <span>TYPESCRIPT &amp; REACT</span><span class="marquee-star">✦</span>
+        <span>NODE.JS &amp; APIS</span><span class="marquee-star">✦</span>
+        <span>DESIGN SYSTEMS</span><span class="marquee-star">✦</span>
+        <span>WEB PERFORMANCE</span><span class="marquee-star">✦</span>
+        <span>ACCESSIBLE UI</span><span class="marquee-star">✦</span>
+        <span>FULL-STACK ENGINEERING</span><span class="marquee-star">✦</span>
+        <span>TYPESCRIPT &amp; REACT</span><span class="marquee-star">✦</span>
+        <span>NODE.JS &amp; APIS</span><span class="marquee-star">✦</span>
+        <span>DESIGN SYSTEMS</span><span class="marquee-star">✦</span>
+        <span>WEB PERFORMANCE</span><span class="marquee-star">✦</span>
+        <span>ACCESSIBLE UI</span><span class="marquee-star">✦</span>
+      </div>
+    </div>
+
+    <!-- ==================== WORK ==================== -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">01 / SELECTED WORK</span>
+            <h2 class="section-title">Featured <em>projects</em></h2>
+          </div>
+          <p class="section-sub">
+            A curated archive of full-stack products, frontend systems, and developer tools. Click any piece to inspect
+            the case study.
+            <span class="edit-note">(Sample projects — easily editable in <code>js/script.js</code>.)</span>
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+            All <span class="filter-count">06</span>
+          </button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="fullstack">
+            Full-Stack <span class="filter-count">02</span>
+          </button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="frontend">
+            Frontend <span class="filter-count">02</span>
+          </button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="tools">
+            Tools &amp; APIs <span class="filter-count">02</span>
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 01 — Featured Wide -->
+          <article class="project-card is-featured reveal" data-category="fullstack" data-project-id="karya"
+            tabindex="0" role="button" aria-label="Open case study: Karya Sprint Workspace">
+            <div class="project-visual visual-karya">
+              <div class="mock-window">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span class="mock-url">karya.app / sprint-14</span>
+                  <span class="mock-pill">LIVE</span>
+                </div>
+                <div class="mock-karya-body">
+                  <div class="mock-col">
+                    <span class="mock-col-head">BACKLOG <b>03</b></span>
+                    <div class="mock-task"><strong>Auth refresh flow</strong><small>API · P1</small></div>
+                    <div class="mock-task"><strong>Keyboard nav audit</strong><small>A11Y · P2</small></div>
+                  </div>
+                  <div class="mock-col">
+                    <span class="mock-col-head is-accent">IN PROGRESS <b>02</b></span>
+                    <div class="mock-task is-hot"><strong>Live presence cursors</strong><small>WS · P1</small></div>
+                    <div class="mock-task"><strong>Weekly digest job</strong><small>CRON · P3</small></div>
+                  </div>
+                  <div class="mock-col">
+                    <span class="mock-col-head is-teal">SHIPPED <b>05</b></span>
+                    <div class="mock-task is-done"><strong>Command palette</strong><small>UI · DONE</small></div>
+                    <div class="mock-task is-done"><strong>CSV export v2</strong><small>DATA · DONE</small></div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-index mono-label">01</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag tag-accent">Full-Stack</span>
+                <span class="mono-label">2026</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">Karya — Collaborative Sprint Workspace</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Real-time Kanban board and async standup tracker built for small engineering teams
+                with sub-100ms optimistic updates.</p>
+              <ul class="tech-list">
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>WebSockets</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card reveal" data-category="frontend" data-project-id="bentogrid" tabindex="0"
+            role="button" aria-label="Open case study: BentoGrid Design Token Studio">
+            <div class="project-visual visual-bento">
+              <div class="mock-tokens">
+                <div class="token-swatch sw-orange"><span>--accent</span><strong>#E54815</strong></div>
+                <div class="token-swatch sw-teal"><span>--teal</span><strong>#1B6660</strong></div>
+                <div class="token-swatch sw-cream"><span>--paper</span><strong>#F5EFE6</strong></div>
+                <div class="token-swatch sw-ink"><span>--ink</span><strong>#12110F</strong></div>
+                <div class="token-scale">
+                  <span>Aa</span>
+                  <div>
+                    <i style="width:92%"></i>
+                    <i style="width:68%"></i>
+                    <i style="width:45%"></i>
+                  </div>
+                </div>
+              </div>
+              <span class="project-index mono-label">02</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag tag-teal">Frontend</span>
+                <span class="mono-label">2025</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">BentoGrid — Token Studio</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Interactive browser tool to generate fluid type scales, accessible color pairs,
+                and exportable CSS / Tailwind tokens.</p>
+              <ul class="tech-list">
+                <li>React</li>
+                <li>CSS Variables</li>
+                <li>WCAG Contrast</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card reveal" data-category="tools" data-project-id="pulseapi" tabindex="0"
+            role="button" aria-label="Open case study: PulseAPI Uptime Monitor">
+            <div class="project-visual visual-pulse">
+              <div class="mock-terminal">
+                <div class="term-head">
+                  <span class="mono-label">pulse-monitor · us-east / blr</span>
+                  <span class="term-status">99.98% UP</span>
+                </div>
+                <div class="pulse-bars" aria-hidden="true">
+                  <span style="height:42%"></span><span style="height:55%"></span><span style="height:38%"></span>
+                  <span style="height:64%"></span><span style="height:48%"></span><span style="height:76%"></span>
+                  <span style="height:40%"></span><span style="height:52%"></span><span style="height:88%"
+                    class="is-peak"></span>
+                  <span style="height:46%"></span><span style="height:34%"></span><span style="height:44%"></span>
+                  <span style="height:58%"></span><span style="height:41%"></span><span style="height:36%"></span>
+                  <span style="height:50%"></span>
+                </div>
+                <div class="term-metrics">
+                  <span>p50 <strong>42ms</strong></span>
+                  <span>p95 <strong>118ms</strong></span>
+                  <span>err <strong>0.02%</strong></span>
+                </div>
+              </div>
+              <span class="project-index mono-label">03</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag">Tools &amp; APIs</span>
+                <span class="mono-label">2025</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">PulseAPI — Uptime Monitor</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Lightweight API health-check CLI and dashboard tracking response percentiles with
+                instant webhook alerts.</p>
+              <ul class="tech-list">
+                <li>Node.js</li>
+                <li>Redis</li>
+                <li>Docker</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card reveal" data-category="fullstack" data-project-id="nammatransit" tabindex="0"
+            role="button" aria-label="Open case study: NammaTransit Route Explorer">
+            <div class="project-visual visual-transit">
+              <div class="mock-map">
+                <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M0 40H360M0 95H360M0 150H360M65 0V190M145 0V190M225 0V190M305 0V190" stroke="currentColor"
+                    stroke-opacity="0.12" stroke-width="1" />
+                  <path d="M28 148 L96 148 L145 95 L230 95 L284 44 L334 44" stroke="#E54815" stroke-width="4"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M40 36 L112 95 L182 152 L318 152" stroke="#1B6660" stroke-width="3.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <circle cx="96" cy="148" r="6" fill="#F5EFE6" stroke="#E54815" stroke-width="3" />
+                  <circle cx="145" cy="95" r="8" fill="#12110F" stroke="#F5EFE6" stroke-width="3" />
+                  <circle cx="284" cy="44" r="6" fill="#F5EFE6" stroke="#E54815" stroke-width="3" />
+                  <circle cx="182" cy="152" r="6" fill="#F5EFE6" stroke="#1B6660" stroke-width="3" />
+                </svg>
+                <div class="map-chip">
+                  <span class="badge-dot"></span>
+                  MG Road → Indiranagar · <strong>9 min</strong>
+                </div>
+              </div>
+              <span class="project-index mono-label">04</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag tag-accent">Full-Stack</span>
+                <span class="mono-label">2025</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">NammaTransit — Route Explorer</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Mobile-first commuter web app offering offline schedules, pinned stops, and
+                accessible live transfer views.</p>
+              <ul class="tech-list">
+                <li>TypeScript</li>
+                <li>PWA</li>
+                <li>FastAPI</li>
+                <li>PostGIS</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 05 -->
+          <article class="project-card reveal" data-category="frontend" data-project-id="verdant" tabindex="0"
+            role="button" aria-label="Open case study: Verdant Editorial Storefront">
+            <div class="project-visual visual-verdant">
+              <div class="mock-editorial-card">
+                <div class="ed-poster">
+                  <span class="mono-label">COLLECTION 04</span>
+                  <strong>Objects for<br /><em>slow mornings</em></strong>
+                  <span class="ed-price">₹ 1,450</span>
+                </div>
+                <div class="ed-side">
+                  <div class="ed-block ed-block-1"></div>
+                  <div class="ed-block ed-block-2"><span>99 / 100</span><small>Perf Score</small></div>
+                </div>
+              </div>
+              <span class="project-index mono-label">05</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag tag-teal">Frontend</span>
+                <span class="mono-label">2024</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">Verdant — Editorial Storefront</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Headless commerce experience pairing magazine-style art direction with instant
+                filtering and a zero-jank cart drawer.</p>
+              <ul class="tech-list">
+                <li>Next.js</li>
+                <li>Tailwind</li>
+                <li>Stripe API</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 06 -->
+          <article class="project-card reveal" data-category="tools" data-project-id="loglens" tabindex="0"
+            role="button" aria-label="Open case study: LogLens Structured Log Explorer">
+            <div class="project-visual visual-loglens">
+              <div class="mock-logs">
+                <div class="log-row"><span class="log-lvl ok">INFO</span><code>14:02:11</code><span>http.server
+                    listening :3000</span></div>
+                <div class="log-row"><span class="log-lvl ok">INFO</span><code>14:02:18</code><span>db.pool connected
+                    (12ms)</span></div>
+                <div class="log-row is-warn"><span class="log-lvl warn">WARN</span><code>14:02:44</code><span>rate_limit
+                    near threshold (88%)</span></div>
+                <div class="log-row"><span class="log-lvl err">ERR </span><code>14:03:02</code><span>retry webhook
+                    id=wh_942a</span></div>
+                <div class="log-row"><span class="log-lvl ok">INFO</span><code>14:03:04</code><span>webhook delivered
+                    status=200</span></div>
+              </div>
+              <span class="project-index mono-label">06</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta-line">
+                <span class="tag">Tools &amp; APIs</span>
+                <span class="mono-label">2024</span>
+              </div>
+              <div class="project-title-row">
+                <h3 class="project-title">LogLens — JSON Log Explorer</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-desc">Fast browser-side log inspector supporting regex search, trace ID grouping, and
+                large NDJSON streaming without uploads.</p>
+              <ul class="tech-list">
+                <li>Vanilla JS</li>
+                <li>Web Workers</li>
+                <li>CLI</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">02 / ABOUT</span>
+            <h2 class="section-title">Thoughtful code,<br /><em>human</em> craft.</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <blockquote class="editorial-quote">
+              “Great software should feel like a well-typeset book — clear at a glance, fast under your fingers, and
+              built to last.”
+            </blockquote>
+            <p class="body-lg drop-cap">
+              I’m Gagana, a software and web developer who enjoys living at the intersection of clean engineering and
+              bold visual craft. I love turning ambiguous product ideas into dependable web apps, tidy APIs, and
+              interfaces that respect every user’s time and device.
+            </p>
+            <p class="body-md">
+              Whether I’m designing a component library, squeezing milliseconds off a critical render path, or wiring up
+              a backend service from scratch, I care deeply about readability, accessibility, and shipping work that
+              teams actually enjoy maintaining.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat-card">
+                <span class="stat-number">3<span class="accent-plus">+</span></span>
+                <span class="mono-label">YEARS BUILDING</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">18<span class="accent-plus">+</span></span>
+                <span class="mono-label">PROJECTS SHIPPED</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">99</span>
+                <span class="mono-label">AVG LIGHTHOUSE</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="about-card reveal" aria-label="Quick facts about Gagana">
+            <div class="about-card-head">
+              <span class="mono-label">PROFILE SHEET</span>
+              <span class="mono-label accent-text">NO. 001</span>
+            </div>
+            <dl class="profile-list">
+              <div>
+                <dt>Name</dt>
+                <dd>Gagana</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>Software &amp; Web Developer</dd>
+              </div>
+              <div>
+                <dt>Based In</dt>
+                <dd>Bengaluru, India <span class="muted">(editable)</span></dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Full-Stack Web, UI Engineering, APIs</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>TypeScript, JavaScript, Python, SQL</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd class="status-inline"><span class="pulse-dot"></span> Open to full-time &amp; freelance</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="btn btn-outline btn-full">Start a Conversation ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STACK / CAPABILITIES ==================== -->
+    <section class="section stack-section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">03 / CAPABILITIES &amp; STACK</span>
+            <h2 class="section-title">How I <em>build</em></h2>
+          </div>
+          <p class="section-sub">
+            Pragmatic tools chosen for longevity, developer ergonomics, and rock-solid performance.
+          </p>
+        </div>
+
+        <div class="capabilities-list">
+          <div class="cap-row reveal">
+            <span class="cap-num mono-label">01</span>
+            <h3 class="cap-title">Frontend Engineering</h3>
+            <p class="cap-desc">Responsive layouts, design systems, accessible semantics, and fluid motion that stays
+              silky at 60fps.</p>
+            <div class="cap-tags">
+              <span>React</span><span>Next.js</span><span>TypeScript</span><span>HTML / CSS</span><span>Tailwind</span>
+            </div>
+          </div>
+
+          <div class="cap-row reveal">
+            <span class="cap-num mono-label">02</span>
+            <h3 class="cap-title">Backend &amp; APIs</h3>
+            <p class="cap-desc">Clean REST and real-time services with predictable schemas, authentication, caching, and
+              clear observability.</p>
+            <div class="cap-tags">
+              <span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>WebSockets</span>
+            </div>
+          </div>
+
+          <div class="cap-row reveal">
+            <span class="cap-num mono-label">03</span>
+            <h3 class="cap-title">Data &amp; Cloud</h3>
+            <p class="cap-desc">Relational modeling, containerized deployments, automated CI/CD checks, and sensible
+              monitoring.</p>
+            <div class="cap-tags">
+              <span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>GitHub
+                Actions</span>
+            </div>
+          </div>
+
+          <div class="cap-row reveal">
+            <span class="cap-num mono-label">04</span>
+            <h3 class="cap-title">Craft &amp; Quality</h3>
+            <p class="cap-desc">Core Web Vitals tuning, end-to-end testing, thoughtful code reviews, and crisp
+              documentation.</p>
+            <div class="cap-tags">
+              <span>Playwright</span><span>Jest</span><span>WCAG AA</span><span>Figma</span><span>Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">04 / EXPERIENCE &amp; EDUCATION</span>
+            <h2 class="section-title">The journey <em>so far</em></h2>
+          </div>
+          <p class="section-sub">
+            Replace these sample roles with your own internships, jobs, or college highlights.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date mono-label">2025 — PRESENT</div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Software Engineer</h3>
+                <span class="timeline-org">Northstar Labs</span>
+              </div>
+              <p>Architected customer-facing React &amp; TypeScript dashboards serving 40k+ monthly users, cutting
+                initial bundle weight by 38% and standardizing reusable UI primitives across three teams.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date mono-label">2024 — 2025</div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Web Developer</h3>
+                <span class="timeline-org">Studio Krama</span>
+              </div>
+              <p>Built full-stack web apps and headless storefronts using Next.js, Node.js, and PostgreSQL. Collaborated
+                closely with designers to ship pixel-accurate responsive pages with 98+ Lighthouse scores.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date mono-label">2023 — 2024</div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Software Engineering Intern</h3>
+                <span class="timeline-org">Cloudline Systems</span>
+              </div>
+              <p>Automated regression workflows in GitHub Actions, developed REST endpoints for internal reporting, and
+                resolved accessibility defects across legacy customer portals.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item is-edu reveal">
+            <div class="timeline-date mono-label">2020 — 2024</div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>B.E. in Computer Science</h3>
+                <span class="timeline-org">Your University Name</span>
+              </div>
+              <p>Coursework in Data Structures, Algorithms, Operating Systems, Database Management, and Web Engineering.
+                Led the campus developer club and organized annual hackathons.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT (OBSIDIAN FINALE) ==================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-intro reveal">
+            <span class="section-kicker kicker-light">05 / GET IN TOUCH</span>
+            <h2 class="contact-title">
+              Let’s build<br />
+              something <em>remarkable</em><span class="accent-dot">.</span>
+            </h2>
+            <p class="contact-lead">
+              Have a product idea, an open engineering role, or simply want to say hi? Drop a note — I’m always happy to
+              chat.
+            </p>
+
+            <div class="email-block">
+              <span class="mono-label email-label">DIRECT EMAIL</span>
+              <div class="email-copy-row">
+                <a href="mailto:hello@gagana.dev" class="big-email" id="emailText">hello@gagana.dev</a>
+                <button class="copy-btn" id="copyEmailBtn" type="button" aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span id="copyBtnLabel">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="senderName" class="mono-label">YOUR NAME</label>
+              <input id="senderName" name="name" type="text" placeholder="Aarav Sharma" required />
+              <span class="field-error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="senderEmail" class="mono-label">EMAIL ADDRESS</label>
+              <input id="senderEmail" name="email" type="email" placeholder="aarav@company.com" required />
+              <span class="field-error" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="senderMessage" class="mono-label">MESSAGE</label>
+              <textarea id="senderMessage" name="message" rows="4"
+                placeholder="Tell me about the project, role, or timeline..." required></textarea>
+              <span class="field-error" id="messageError" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-full">
+              Send Message
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note mono-label">DEMO FORM — WIRE TO FORMSPREE OR EMAILJS FOR LIVE SUBMISSIONS</p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <p class="mono-label">© <span id="year">2026</span> GAGANA. CRAFTED WITH HTML, CSS &amp; JS.</p>
+          <a href="#top" class="back-top mono-label">BACK TO TOP ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CASE STUDY DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"
+      tabindex="-1">
+      <div class="drawer-top">
+        <span class="mono-label" id="drawerIndex">CASE STUDY — 01</span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close case study">
+          Close <span>×</span>
+        </button>
+      </div>
+
+      <div class="drawer-content">
+        <div class="drawer-meta">
+          <span class="tag tag-accent" id="drawerCategory">Full-Stack</span>
+          <span class="mono-label" id="drawerYear">2026</span>
+          <span class="mono-label" id="drawerRole">Lead Developer</span>
+        </div>
+
+        <h2 class="drawer-title" id="drawerTitle">Project Title</h2>
+        <p class="drawer-summary" id="drawerSummary"></p>
+
+        <div class="drawer-metrics" id="drawerMetrics"></div>
+
+        <div class="drawer-section">
+          <h3 class="mono-label">THE CHALLENGE</h3>
+          <p id="drawerChallenge"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="mono-label">ARCHITECTURE &amp; APPROACH</h3>
+          <p id="drawerSolution"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="mono-label">HIGHLIGHTS</h3>
+          <ul class="drawer-highlights" id="drawerHighlights"></ul>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="mono-label">TECH STACK</h3>
+          <ul class="tech-list" id="drawerStack"></ul>
+        </div>
+
+        <div class="drawer-links">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="drawerLive">Live Preview
+            ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="drawerRepo">Source Code
+            ↗</a>
+        </div>
+      </div>
+
+      <div class="drawer-pager">
+        <button type="button" class="pager-btn" id="drawerPrev">← Previous</button>
+        <button type="button" class="pager-btn" id="drawerNext">Next →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
